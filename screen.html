@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#72151b">
+  <title>Большой экран — Русь перед лицом Орды</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="screen-page">
+  <div class="screen">
+    <header class="screen-header">
+      <div>
+        <div class="eyebrow">Историческая викторина</div>
+        <h1>Русь перед лицом Орды</h1>
+      </div>
+      <div class="screen-header__meta" id="screenMeta">Подключение участников</div>
+    </header>
+    <main id="screenMain" class="screen-main" aria-live="polite"></main>
+    <div id="offlineBadge" class="offline-badge" hidden>Нет связи с игровой комнатой</div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="js/quiz-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/screen.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#72151b">
+  <title>Пульт учителя — Русь перед лицом Орды</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="host-page">
+  <main class="host shell shell--narrow">
+    <header class="page-title">
+      <div class="eyebrow">Пульт учителя</div>
+      <h1>Русь перед лицом Орды</h1>
+    </header>
+    <section id="hostStatus" class="paper-card host-status" aria-live="polite"></section>
+    <button id="hostMainAction" class="primary-action" type="button">Начать викторину</button>
+    <section class="paper-card">
+      <div class="section-label">Состояние класса</div>
+      <div id="hostClass"></div>
+    </section>
+    <div class="host-links">
+      <a class="text-link" href="screen.html" target="_blank" rel="noopener">Открыть большой экран</a>
+      <button id="resetGame" class="text-button text-button--danger" type="button">Сбросить игру</button>
+    </div>
+  </main>
+  <dialog id="resetDialog" class="confirm-dialog">
+    <form method="dialog">
+      <div class="section-label">Подтверждение</div>
+      <h2>Начать заново?</h2>
+      <p>Все участники, ответы и результаты текущей игры будут удалены.</p>
+      <div class="dialog-actions">
+        <button class="secondary-action" value="cancel">Отмена</button>
+        <button id="confirmReset" class="danger-action" value="confirm">Сбросить</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="js/quiz-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/host.js"></script>
+</body>
+</html>
