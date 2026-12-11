@@ -733,3 +733,42 @@ h1, h2, h3 {
 .stopwatch.is-over .stopwatch__case { fill: var(--ink-soft); }
 @keyframes stopwatch-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .stopwatch.is-urgent svg { animation: none; } }
+
+/* Иллюстрация к вопросу на большом экране */
+.question-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: clamp(16px, 3vw, 48px); }
+.question-hero.has-art { grid-template-columns: auto minmax(0, 1fr); }
+.question-art {
+  position: relative;
+  width: clamp(160px, 16vw, 290px);
+  justify-self: start;
+  margin: 0 0 clamp(4px, 1vw, 16px) clamp(0px, 2vw, 40px);
+  pointer-events: none;
+  animation: art-enter .9s cubic-bezier(.2, .8, .2, 1.15) both;
+}
+.question-art::before {
+  content: "";
+  position: absolute;
+  inset: 14% 10% 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(215, 189, 135, .55), rgba(215, 189, 135, 0));
+  filter: blur(6px);
+}
+.question-art img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 18px rgba(63, 13, 17, .22));
+  animation: art-float 5s ease-in-out .9s infinite;
+}
+@keyframes art-enter {
+  from { opacity: 0; transform: translateX(60px) rotate(8deg) scale(.85); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes art-float {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .question-art, .question-art img { animation: none; }
+}

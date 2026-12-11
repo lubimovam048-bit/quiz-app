@@ -14,7 +14,8 @@
         "Княжеские дружины полностью распускали",
         "Лошадям зимой требовалось меньше корма"
       ],
-      "correct": 1
+      "correct": 1,
+      "image": "assets/questions/winter-roads.png"
     },
     {
       "id": "kalka-conclusion",

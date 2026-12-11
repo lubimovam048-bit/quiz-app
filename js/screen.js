@@ -80,7 +80,18 @@
     top.append(stopwatch.node);
 
     const content = window.QuizUI.element("div");
-    content.append(window.QuizUI.element("h2", "question-title", question.text));
+    const hero = window.QuizUI.element("div", "question-hero");
+    hero.append(window.QuizUI.element("h2", "question-title", question.text));
+    if (question.image) {
+      const art = window.QuizUI.element("figure", "question-art");
+      const image = document.createElement("img");
+      image.src = question.image;
+      image.alt = "";
+      art.append(image);
+      hero.append(art);
+      hero.classList.add("has-art");
+    }
+    content.append(hero);
     const options = window.QuizUI.element("div", "screen-options");
     question.options.forEach((text, index) => {
       const row = window.QuizUI.element("div", "screen-option");
