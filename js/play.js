@@ -5,6 +5,7 @@
   const playerId = getPlayerId();
   let state = window.QuizStore.read();
   let lastClosed = null;
+  let stopwatch = null;
 
   function getPlayerId() {
     // В общей игре id живёт в localStorage, чтобы после перезагрузки ученик остался в игре.
@@ -29,6 +30,7 @@
     const player = me();
     // Не перерисовываем форму входа, пока ученик печатает имя.
     if (!player && document.getElementById("playerName")) return;
+    stopwatch = null;
     main.textContent = "";
     if (!player) {
       renderJoin();
@@ -136,9 +138,9 @@
     head.append(
       window.QuizUI.element("span", null, "Выберите один ответ")
     );
-    const timer = window.QuizUI.element("span", "mobile-timer", String(window.QuizUI.secondsLeft(state)));
-    timer.id = "mobileTimer";
-    head.append(timer);
+    stopwatch = window.QuizUI.createStopwatch("stopwatch--mobile");
+    stopwatch.update(state);
+    head.append(stopwatch.node);
     wrap.append(head, window.QuizUI.element("h2", "mobile-question", question.text));
 
     const options = window.QuizUI.element("div", "mobile-options");
@@ -235,10 +237,13 @@
       render(state);
       return;
     }
-    const timer = document.getElementById("mobileTimer");
-    if (timer) timer.textContent = String(window.QuizUI.secondsLeft(state));
+    if (stopwatch) stopwatch.update(state);
   }
 
   window.QuizStore.subscribe(render);
   window.setInterval(updateTimer, 250);
+  (function animate() {
+    if (stopwatch) stopwatch.update(window.QuizStore.read());
+    window.requestAnimationFrame(animate);
+  })();
 })();

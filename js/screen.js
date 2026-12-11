@@ -4,9 +4,11 @@
   const main = document.getElementById("screenMain");
   const meta = document.getElementById("screenMeta");
   let state = window.QuizStore.read();
+  let stopwatch = null;
 
   function render(nextState) {
     state = nextState;
+    stopwatch = null;
     main.textContent = "";
     if (state.phase === "lobby") renderLobby();
     else if (state.phase === "question") renderQuestion();
@@ -73,11 +75,9 @@
     top.append(
       window.QuizUI.element("div", "question-number", "Вопрос " + String(state.questionIndex + 1).padStart(2, "0"))
     );
-    const timer = window.QuizUI.element("div", "timer");
-    const value = window.QuizUI.element("span", "timer__value", "30");
-    value.id = "screenTimer";
-    timer.append(value, window.QuizUI.element("span", "timer__unit", "секунд"));
-    top.append(timer);
+    stopwatch = window.QuizUI.createStopwatch("stopwatch--screen");
+    stopwatch.update(state);
+    top.append(stopwatch.node);
 
     const content = window.QuizUI.element("div");
     content.append(window.QuizUI.element("h2", "question-title", question.text));
@@ -167,17 +167,21 @@
   function updateLive() {
     if (state.phase !== "question") return;
     const answered = window.QuizStore.answeredCount(state);
-    const timer = document.getElementById("screenTimer");
     const count = document.getElementById("screenAnswered");
     const label = document.getElementById("screenAnsweredLabel");
     const progress = document.getElementById("screenProgress");
-    if (timer) timer.textContent = String(window.QuizUI.secondsLeft(state));
     if (count) count.textContent = String(answered);
     if (label) label.textContent = " из " + state.players.length + " ответили";
     if (progress) progress.style.width = window.QuizUI.answeredPercent(state) + "%";
   }
 
+  function animate() {
+    if (stopwatch) stopwatch.update(window.QuizStore.read());
+    window.requestAnimationFrame(animate);
+  }
+
   window.QuizStore.subscribe(render);
+  window.requestAnimationFrame(animate);
   window.setInterval(() => {
     state = window.QuizStore.read();
     updateLive();

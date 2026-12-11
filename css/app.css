@@ -713,3 +713,23 @@ h1, h2, h3 {
 .host-option .option-letter { flex: 0 0 auto; width: 30px; font-size: 1rem; }
 .host-option.is-correct { border-color: var(--success); background: rgba(69,107,81,.1); font-weight: 700; }
 .host-option__tag { margin-left: auto; color: var(--success); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+
+/* Секундомер */
+.stopwatch { flex: 0 0 auto; line-height: 0; }
+.stopwatch svg { display: block; width: 100%; height: auto; overflow: visible; }
+.stopwatch--screen { width: clamp(96px, 10vw, 150px); }
+.stopwatch--mobile { width: 58px; }
+.stopwatch__crown, .stopwatch__stem, .stopwatch__button { fill: var(--gold); }
+.stopwatch__case { fill: var(--wine-800); }
+.stopwatch__face { fill: var(--paper-light); }
+.stopwatch__sector { fill: var(--gold-light); opacity: .85; transition: fill .3s; }
+.stopwatch__tick { stroke: var(--wine-800); stroke-width: 1; stroke-linecap: round; opacity: .45; }
+.stopwatch__tick--major { stroke-width: 2.2; opacity: .9; }
+.stopwatch__hand line { stroke: var(--wine-900); stroke-width: 2.6; stroke-linecap: round; }
+.stopwatch__cap { fill: var(--wine-900); stroke: var(--gold); stroke-width: 1.5; }
+.stopwatch.is-urgent .stopwatch__sector { fill: #d9534f; opacity: .75; }
+.stopwatch.is-urgent .stopwatch__case { fill: var(--danger); }
+.stopwatch.is-urgent svg { animation: stopwatch-pulse 1s ease-in-out infinite; transform-origin: 50% 58%; }
+.stopwatch.is-over .stopwatch__case { fill: var(--ink-soft); }
+@keyframes stopwatch-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .stopwatch.is-urgent svg { animation: none; } }
