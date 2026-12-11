@@ -706,3 +706,10 @@ h1, h2, h3 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Варианты ответа на пульте учителя */
+.host-options { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.host-option { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); line-height: 1.35; }
+.host-option .option-letter { flex: 0 0 auto; width: 30px; font-size: 1rem; }
+.host-option.is-correct { border-color: var(--success); background: rgba(69,107,81,.1); font-weight: 700; }
+.host-option__tag { margin-left: auto; color: var(--success); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }

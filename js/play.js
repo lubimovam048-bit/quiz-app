@@ -7,12 +7,15 @@
   let lastClosed = null;
 
   function getPlayerId() {
-    let id = sessionStorage.getItem("history-quiz-player");
+    // В общей игре id живёт в localStorage, чтобы после перезагрузки ученик остался в игре.
+    // В демо-режиме — в sessionStorage: каждая вкладка = отдельный ученик.
+    const storage = window.QuizStore.remote ? localStorage : sessionStorage;
+    let id = storage.getItem("history-quiz-player");
     if (!id) {
       id = window.crypto && typeof window.crypto.randomUUID === "function"
         ? window.crypto.randomUUID()
         : "player-" + Date.now() + "-" + Math.random().toString(16).slice(2);
-      sessionStorage.setItem("history-quiz-player", id);
+      storage.setItem("history-quiz-player", id);
     }
     return id;
   }
@@ -23,8 +26,10 @@
 
   function render(nextState) {
     state = nextState;
-    main.textContent = "";
     const player = me();
+    // Не перерисовываем форму входа, пока ученик печатает имя.
+    if (!player && document.getElementById("playerName")) return;
+    main.textContent = "";
     if (!player) {
       renderJoin();
       return;
@@ -76,14 +81,17 @@
     const button = window.QuizUI.element("button", "primary-action join-button", "Подключиться");
     button.type = "submit";
     form.append(label, input, hint, error, button);
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const name = normalizeName(input.value);
       if (!name) {
         error.textContent = "Введите имя и одну букву фамилии, например «Анна К.»";
         return;
       }
-      const result = window.QuizStore.join({ id: playerId, name });
+      button.disabled = true;
+      error.textContent = "";
+      const result = await window.QuizStore.join({ id: playerId, name });
+      button.disabled = false;
       if (!result.ok) error.textContent = result.error;
     });
     wrap.append(form);
@@ -143,9 +151,12 @@
         window.QuizUI.element("span", "answer-button__mark", window.QuizUI.letters[displayIndex]),
         window.QuizUI.element("span", null, item)
       );
-      button.addEventListener("click", () => {
-        const result = window.QuizStore.submitAnswer(player.id, originalIndex);
+      button.addEventListener("click", async () => {
+        options.querySelectorAll("button").forEach((item) => { item.disabled = true; });
+        button.classList.add("is-picked");
+        const result = await window.QuizStore.submitAnswer(player.id, originalIndex);
         if (!result.ok) {
+          render(window.QuizStore.read());
           const status = document.getElementById("answerStatus");
           if (status) status.textContent = result.error;
         }

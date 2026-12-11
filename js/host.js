@@ -43,6 +43,17 @@
     if (state.phase === "question" || state.phase === "reveal") {
       const question = window.QuizStore.currentQuestion(state);
       statusNode.append(window.QuizUI.element("div", "host-status__question", question.text));
+      const list = window.QuizUI.element("ol", "host-options");
+      question.options.forEach((text, index) => {
+        const item = window.QuizUI.element("li", index === question.correct ? "host-option is-correct" : "host-option");
+        item.append(
+          window.QuizUI.element("span", "option-letter", window.QuizUI.letters[index]),
+          window.QuizUI.element("span", null, text)
+        );
+        if (index === question.correct) item.append(window.QuizUI.element("span", "host-option__tag", "верный"));
+        list.append(item);
+      });
+      statusNode.append(list);
     }
   }
 
@@ -73,14 +84,12 @@
   function configureAction() {
     mainAction.disabled = false;
     if (state.phase === "lobby") {
-      mainAction.textContent = state.players.length ? "Начать викторину" : "Ждём участников";
-      mainAction.disabled = !state.players.length;
+      mainAction.textContent = state.players.length ? "Начать викторину" : "Пробный прогон без участников";
     } else if (state.phase === "question") {
       if (window.QuizStore.isQuestionClosed(state)) {
         mainAction.textContent = "Показать правильный ответ";
       } else {
-        mainAction.textContent = "Ответы принимаются";
-        mainAction.disabled = true;
+        mainAction.textContent = "Закрыть приём ответов";
       }
     } else if (state.phase === "reveal") {
       const last = state.questionIndex >= window.QUIZ_DATA.questions.length - 1;
@@ -113,13 +122,17 @@
   }
 
   function phaseDescription() {
-    if (state.phase === "lobby") return "Когда подключится хотя бы один ученик, можно начинать. Опоздавшие смогут войти позднее.";
+    if (state.phase === "lobby") return state.players.length
+      ? "Можно начинать. Опоздавшие смогут войти позднее."
+      : "Участников пока нет. Можно пройти все вопросы в пробном режиме: они будут показаны на большом экране.";
     if (state.phase === "question") return window.QuizStore.isQuestionClosed(state)
       ? "Ответы закрыты. Покажите правильный вариант, когда будете готовы."
       : "Правильный ответ откроется только по вашей команде.";
     if (state.phase === "reveal") return "Ученики видят только отметку «верно» или «неверно».";
     if (state.phase === "midpoint") return "На большом экране показаны пять лучших результатов.";
-    return "На большом экране показан итоговый топ-5 и общий результат класса.";
+    return state.players.length
+      ? "На большом экране показан итоговый топ-5 и общий результат класса."
+      : "Пробный прогон завершён. Перед уроком нажмите «Сбросить игру».";
   }
 
   function statusValues() {
@@ -168,8 +181,12 @@
   }
 
   mainAction.addEventListener("click", () => {
+    if (mainAction.dataset.busy) return;
+    mainAction.dataset.busy = "1";
+    window.setTimeout(() => { delete mainAction.dataset.busy; }, 600);
     if (state.phase === "lobby") window.QuizStore.start();
-    else if (state.phase === "question" && window.QuizStore.isQuestionClosed(state)) window.QuizStore.reveal();
+    else if (state.phase === "question" && !window.QuizStore.isQuestionClosed(state)) window.QuizStore.closeAnswers();
+    else if (state.phase === "question") window.QuizStore.reveal();
     else if (state.phase === "reveal" || state.phase === "midpoint") window.QuizStore.advance();
   });
 

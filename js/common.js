@@ -20,7 +20,7 @@
   function secondsLeft(state) {
     if (state.phase !== "question") return 0;
     if (window.QuizStore.isQuestionClosed(state)) return 0;
-    return Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
+    return Math.max(0, Math.ceil((state.deadline - window.QuizStore.now()) / 1000));
   }
 
   function answeredPercent(state) {
@@ -75,6 +75,12 @@
       percent: possible ? Math.round(right / possible * 100) : 0
     };
   }
+
+  // Плашка «нет связи» на любой странице, где она есть.
+  document.addEventListener("DOMContentLoaded", () => {
+    const badge = document.getElementById("offlineBadge");
+    if (badge) window.QuizStore.onConnection((online) => { badge.hidden = online; });
+  });
 
   window.QuizUI = {
     element,

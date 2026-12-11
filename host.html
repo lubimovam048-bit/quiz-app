@@ -24,6 +24,7 @@
       <button id="resetGame" class="text-button text-button--danger" type="button">Сбросить игру</button>
     </div>
   </main>
+  <div id="offlineBadge" class="offline-badge" hidden>Нет связи с игровой комнатой</div>
   <dialog id="resetDialog" class="confirm-dialog">
     <form method="dialog">
       <div class="section-label">Подтверждение</div>
@@ -35,6 +36,8 @@
       </div>
     </form>
   </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
   <script src="js/quiz-data.js"></script>
   <script src="js/store.js"></script>
   <script src="js/common.js"></script>
